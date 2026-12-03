@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Afaq Mehmood — Senior Shopify Theme Developer based in Islamabad, Pakistan. 6+ years, 20+ projects. Liquid, Shopify Plus, OS 2.0, speed, SEO & CRO, Google Merchant Center and Meta tracking." />
+<link rel="icon" href="data:," />
+<title>Afaq Mehmood — Senior Shopify Theme Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#ffffff;
+    --bg-soft:#f2f4f1;
+    --surface:#ffffff;
+    --ink:#101613;
+    --ink-2:#2b332d;
+    --muted:#5c685f;
+    --line:#dde3dd;
+    --accent:#0a7a4b;
+    --accent-strong:#075c38;
+    --accent-soft:#e6f3ec;
+    --code-bg:#101613;
+    --code-ink:#dbe7dd;
+    --code-dim:#8fa695;
+    --code-key:#7ee2ae;
+    --code-str:#ffd479;
+    --radius:14px;
+    --radius-sm:10px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0e1210;
+      --bg-soft:#141915;
+      --surface:#151a16;
+      --ink:#edf2ee;
+      --ink-2:#d3ddd5;
+      --muted:#9aa8a0;
+      --line:#263028;
+      --accent:#3ecf8e;
+      --accent-strong:#3ecf8e;
+      --accent-soft:#17251d;
+      --code-bg:#090c0a;
+      --code-ink:#dbe7dd;
+      --code-dim:#7d8f83;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"DM Sans",system-ui,-apple-system,Segoe UI,sans-serif;
+    font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  @media(min-width:768px){.wrap{padding:0 32px}}
+
+  /* Top bar — minimal, not a logo header */
+  .topbar{
+    position:sticky;top:0;z-index:20;background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+  }
+  .topbar-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
+  .topbar-name{font-family:"JetBrains Mono",monospace;font-size:13px;letter-spacing:.02em;color:var(--ink-2);text-decoration:none;padding:8px 4px}
+  .topbar-name b{color:var(--ink)}
+  .topbar nav{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+  .topbar nav a{
+    font-size:14px;font-weight:500;color:var(--muted);text-decoration:none;
+    padding:9px 12px;border-radius:999px;min-height:36px;display:inline-flex;align-items:center;
+  }
+  .topbar nav a:hover{color:var(--ink);background:var(--bg-soft)}
+  @media(max-width:560px){.topbar nav a{padding:9px 8px;font-size:13.5px}}
+
+  /* Hero */
+  .hero{padding:64px 0 24px}
+  @media(min-width:900px){.hero{padding:88px 0 28px}}
+  .hero-grid{display:grid;gap:36px}
+  @media(min-width:940px){.hero-grid{grid-template-columns:1.15fr .85fr;gap:48px;align-items:start}}
+  .status{
+    display:inline-flex;align-items:center;gap:8px;font-family:"JetBrains Mono",monospace;
+    font-size:12.5px;color:var(--accent-strong);background:var(--accent-soft);
+    border:1px solid var(--line);border-radius:999px;padding:7px 13px;
+  }
+  .status .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+  h1{
+    font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:-.02em;
+    font-size:clamp(2.5rem,6.2vw,4.1rem);line-height:1.02;margin:20px 0 6px;
+  }
+  .hero-role{
+    font-family:"Bricolage Grotesque",sans-serif;font-weight:500;
+    font-size:clamp(1.25rem,2.6vw,1.6rem);line-height:1.25;color:var(--ink-2);margin:0 0 18px;
+  }
+  .hero-role em{font-style:normal;color:var(--accent-strong)}
+  .hero-lede{font-size:17px;color:var(--muted);max-width:34rem;margin:0 0 28px}
+  .hero-lede strong{color:var(--ink);font-weight:600}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:12px 22px;
+    border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;
+    border:1px solid transparent;font-family:inherit;
+  }
+  .btn-primary{background:var(--accent);color:#fff}
+  @media (prefers-color-scheme: dark){.btn-primary{color:#08130c}}
+  .btn-primary:hover{background:var(--accent-strong)}
+  @media (prefers-color-scheme: dark){.btn-primary:hover{color:#08130c}}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--muted)}
+  .btn svg{width:17px;height:17px;flex:none}
+  .hero-meta{margin-top:26px;font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 22px}
+  .hero-meta span{display:inline-flex;align-items:center;gap:7px}
+  .hero-meta svg{width:15px;height:15px}
+
+  /* Code card */
+  .code-card{background:var(--code-bg);border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)}
+  .code-head{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .code-head i{width:11px;height:11px;border-radius:50%;background:#3a453c;display:block}
+  .code-head span{margin-left:8px;font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--code-dim)}
+  .code-card pre{
+    margin:0;padding:20px;font-family:"JetBrains Mono",monospace;
+    font-size:13.5px;line-height:1.75;color:var(--code-ink);
+    white-space:pre-wrap;overflow-wrap:anywhere;
+  }
+  .c-dim{color:var(--code-dim)} .c-key{color:var(--code-key)} .c-str{color:var(--code-str)}
+  .code-caption{margin:0;padding:14px 20px 18px;font-size:13.5px;color:var(--muted);background:var(--bg-soft);border-top:1px solid var(--line)}
+  .code-caption b{color:var(--ink)}
+
+  /* Stats */
+  .stats{margin:64px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .stats-in{display:grid;grid-template-columns:repeat(2,1fr)}
+  @media(min-width:820px){.stats-in{grid-template-columns:repeat(4,1fr)}}
+  .stat{padding:24px 20px 24px 0}
+  .stat + .stat{border-left:1px solid var(--line);padding-left:20px}
+  @media(max-width:819px){
+    .stat:nth-child(3){border-left:none;padding-left:0}
+    .stat:nth-child(n+3){border-top:1px solid var(--line)}
+  }
+  .stat b{font-family:"Bricolage Grotesque",sans-serif;font-size:30px;font-weight:800;letter-spacing:-.01em;display:block;line-height:1.1}
+  .stat span{font-size:13.5px;color:var(--muted)}
+
+  /* Sections */
+  section{padding:96px 0 40px}
+  @media(max-width:640px){section{padding:80px 0 32px}}
+  /* Extra breathing room around Toolbox, Experience & Selected Work */
+  #toolbox,#experience,#work{padding-top:112px;padding-bottom:64px;margin-top:28px}
+  @media(max-width:640px){#toolbox,#experience,#work{padding-top:88px;padding-bottom:48px;margin-top:20px}}
+  .sec-head{margin-bottom:40px;max-width:42rem}
+  .sec-head h2{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:clamp(1.7rem,3.4vw,2.3rem);letter-spacing:-.015em;line-height:1.12;margin:0 0 10px}
+  .sec-head p{color:var(--muted);margin:0;font-size:16.5px}
+
+  /* Services — numbered rows */
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+  .filter-btn{
+    font-family:inherit;font-size:14px;font-weight:500;padding:9px 16px;min-height:40px;
+    border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;
+  }
+  .filter-btn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .svc-list{border-top:1px solid var(--line)}
+  .svc{
+    display:grid;grid-template-columns:44px 1fr;gap:6px 16px;padding:28px 4px;
+    border-bottom:1px solid var(--line);
+  }
+  @media(min-width:760px){.svc{grid-template-columns:64px 1fr 1fr;gap:16px 28px;align-items:start}}
+  .svc-num{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--accent-strong);padding-top:5px}
+  .svc h3{font-family:"Bricolage Grotesque",sans-serif;font-size:19px;font-weight:700;margin:0 0 6px;line-height:1.25}
+  .svc p{margin:0;color:var(--muted);font-size:15px;max-width:36rem}
+  .svc-tags{grid-column:2;display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+  @media(min-width:760px){.svc-tags{grid-column:3;margin-top:2px;justify-content:flex-start}}
+  .tag{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--ink-2);background:var(--bg-soft);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+  .svc[hidden]{display:none}
+  .filter-note{font-size:14px;color:var(--muted);margin:14px 0 0}
+
+  /* Toolbox */
+  .tool-grid{display:grid;gap:20px}
+  @media(min-width:820px){.tool-grid{grid-template-columns:repeat(3,1fr)}}
+  .tool{background:var(--bg-soft);border-radius:var(--radius);padding:22px}
+  .tool h3{font-size:13px;font-family:"JetBrains Mono",monospace;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-strong);margin:0 0 14px}
+  .tool ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:7px}
+  .tool li{font-size:14px;font-weight:500;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 11px}
+
+  /* Experience timeline */
+  .timeline{border-top:1px solid var(--line)}
+  .job{
+    display:grid;gap:4px 28px;padding:28px 4px;border-bottom:1px solid var(--line);
+  }
+  @media(min-width:760px){.job{grid-template-columns:210px 1fr}}
+  .job-when{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--muted);padding-top:3px}
+  .job-when .now{color:var(--accent-strong)}
+  .job h3{font-family:"Bricolage Grotesque",sans-serif;font-size:18.5px;font-weight:700;margin:0;line-height:1.3}
+  .job .co{color:var(--ink-2);font-weight:500;font-size:15px}
+  .job p{margin:6px 0 0;color:var(--muted);font-size:15px;max-width:38rem}
+
+  /* Work / stores */
+  .work-grid{display:grid;gap:18px}
+  @media(min-width:640px){.work-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(min-width:940px){.work-grid{grid-template-columns:repeat(3,1fr)}}
+  .store-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:24px;display:flex;flex-direction:column;gap:10px;min-height:178px;
+  }
+  .store-card:hover{border-color:var(--muted)}
+  .store-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+  .store-initial{
+    width:42px;height:42px;flex:none;border-radius:10px;background:var(--accent-soft);
+    color:var(--accent-strong);display:flex;align-items:center;justify-content:center;
+    font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:19px;line-height:1;
+  }
+  .store-arrow{color:var(--muted);flex:none;margin-top:2px}
+  .store-arrow svg{width:18px;height:18px;display:block}
+  .store-card h3{font-family:"Bricolage Grotesque",sans-serif;font-size:19px;font-weight:700;line-height:1.25;margin:2px 0 0}
+  .store-card h3 a{text-decoration:none}
+  .store-card h3 a:hover{color:var(--accent-strong);text-decoration:underline;text-underline-offset:3px}
+  .store-domain{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--muted);margin:0;overflow-wrap:anywhere}
+  .store-desc{font-size:14.5px;color:var(--muted);margin:0;line-height:1.55}
+  .store-link{
+    margin-top:auto;padding-top:8px;font-size:14px;font-weight:600;color:var(--accent-strong);
+    text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:36px;
+  }
+  .store-link:hover{text-decoration:underline;text-underline-offset:3px}
+  .work-note{
+    margin-top:22px;background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 24px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;
+  }
+  .work-note p{margin:0;color:var(--muted);font-size:15px;max-width:38rem}
+  .work-note p b{color:var(--ink)}
+
+  /* GitHub repos */
+  .github-head{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:flex-end;justify-content:space-between;margin-bottom:36px}
+  .github-head .sec-head{margin-bottom:0}
+  .gh-profile{
+    display:inline-flex;align-items:center;gap:9px;font-family:"JetBrains Mono",monospace;font-size:13.5px;
+    color:var(--ink-2);text-decoration:none;border:1px solid var(--line);border-radius:999px;
+    padding:10px 16px;background:var(--surface);white-space:nowrap;
+  }
+  .gh-profile:hover{border-color:var(--muted);color:var(--ink)}
+  .gh-profile svg{width:18px;height:18px;flex:none}
+  .repo-grid{display:grid;gap:18px}
+  @media(min-width:640px){.repo-grid{grid-template-columns:repeat(2,1fr)}}
+  .repo-card{
+    background:var(--code-bg);color:var(--code-ink);border:1px solid var(--line);border-radius:var(--radius);
+    padding:24px;display:flex;flex-direction:column;gap:10px;min-height:196px;
+  }
+  .repo-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+  .repo-mark{
+    width:42px;height:42px;flex:none;border-radius:10px;background:rgba(255,255,255,.08);
+    color:#fff;display:flex;align-items:center;justify-content:center;
+  }
+  .repo-mark svg{width:22px;height:22px;display:block}
+  .repo-lang{display:inline-flex;align-items:center;gap:7px;font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--code-dim)}
+  .repo-lang i{width:9px;height:9px;border-radius:50%;background:var(--code-key);display:block;flex:none}
+  .repo-card h3{font-family:"Bricolage Grotesque",sans-serif;font-size:19px;font-weight:700;line-height:1.25;margin:2px 0 0;color:#fff}
+  .repo-card h3 a{text-decoration:none}
+  .repo-card h3 a:hover{color:var(--code-key);text-decoration:underline;text-underline-offset:3px}
+  .repo-path{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--code-dim);margin:0;overflow-wrap:anywhere}
+  .repo-desc{font-size:14.5px;color:#b9c8bd;margin:0;line-height:1.55}
+  .repo-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+  .repo-tags .tag{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:#dbe7dd}
+  .repo-link{
+    margin-top:auto;padding-top:10px;font-size:14px;font-weight:600;color:var(--code-key);
+    text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:36px;
+  }
+  .repo-link:hover{text-decoration:underline;text-underline-offset:3px}
+
+  /* Contact */
+  .contact{
+    margin:88px 0 0;background:var(--ink);color:var(--bg);border-radius:20px;padding:40px 28px;
+  }
+  @media(min-width:820px){.contact{padding:56px}}
+  .contact h2{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(1.8rem,3.6vw,2.6rem);font-weight:800;letter-spacing:-.015em;line-height:1.12;margin:0 0 12px;max-width:22ch}
+  .contact p{opacity:.78;margin:0 0 28px;max-width:34rem;font-size:16.5px}
+  .contact .btn-primary{background:var(--accent);color:#fff}
+  @media (prefers-color-scheme: dark){.contact{background:#e9efea;color:#101613}.contact .btn-primary{color:#fff}}
+  .contact .btn-ghost{color:inherit;border-color:color-mix(in srgb, currentColor 35%, transparent)}
+  .copy-feedback{font-family:"JetBrains Mono",monospace;font-size:13px;min-height:20px;margin-top:14px;opacity:.85}
+
+  footer{padding:48px 0 56px}
+  .foot-in{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:24px}
+  .foot-in p{margin:0;font-size:14px;color:var(--muted)}
+  .foot-in a{color:var(--ink-2);font-weight:500;text-decoration:none;padding:8px 2px;display:inline-block}
+  .foot-in a:hover{color:var(--accent-strong)}
+
+  .reveal{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap topbar-in">
+    <a class="topbar-name" href="#top"><b>Afaq Mehmood</b> — Shopify Developer</a>
+    <nav aria-label="Sections">
+      <a href="#services">Services</a>
+      <a href="#experience">Experience</a>
+      <a href="#work">Work</a>
+      <a href="#github">GitHub</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</div>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <span class="status"><span class="dot" aria-hidden="true"></span> Open to freelance Shopify projects</span>
+        <h1>Afaq Mehmood</h1>
+        <p class="hero-role">Senior Shopify Theme Developer building <em>fast, conversion-focused</em> storefronts in Liquid.</p>
+        <p class="hero-lede">I specialise in <strong>custom theme development and customisation</strong> — Shopify Plus, OS 2.0 themes, sections and metafields — plus the growth layer most stores get wrong: <strong>speed optimisation, SEO, CRO, Google Merchant Center feeds and Meta tracking</strong>.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://www.linkedin.com/in/afaq171/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45z"/></svg>
+            Connect on LinkedIn
+          </a>
+          <a class="btn btn-ghost" href="#services">See what I do</a>
+        </div>
+        <div class="hero-meta">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> Islamabad, Pakistan · Remote</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg> Sr. Shopify Theme Developer, Bit Programmers Ltd</span>
+        </div>
+      </div>
+
+      <div class="code-card" aria-label="Example of a custom Shopify OS 2.0 section written in Liquid">
+        <div class="code-head"><i></i><i></i><i></i><span>sections / featured-collection.liquid</span></div>
+        <pre><code><span class="c-dim">{% comment %} Custom OS 2.0 section {% endcomment %}</span>
+<span class="c-key">{%- for</span> product <span class="c-key">in</span> section.settings.collection.products
+  <span class="c-key">limit:</span> section.settings.limit <span class="c-key">-%}</span>
+  &lt;article class=<span class="c-str">"card"</span>&gt;
+    {{ product.featured_image
+      | image_url: <span class="c-str">width: 800</span>
+      | image_tag: <span class="c-str">loading: 'lazy'</span> }}
+    &lt;h3&gt;{{ product.title }}&lt;/h3&gt;
+    {{ product.price | money }}
+  &lt;/article&gt;
+<span class="c-key">{%- endfor -%}</span></code></pre>
+        <p class="code-caption"><b>How I build:</b> clean Liquid, editable OS 2.0 sections, metafield-driven content — and performance kept in from the first line, not patched in at the end.</p>
+      </div>
+    </div>
+
+    <div class="stats" role="list" aria-label="Career highlights">
+      <div class="stats-in">
+        <div class="stat" role="listitem"><b>6+ years</b><span>Shopify experience, as reported on LinkedIn</span></div>
+        <div class="stat" role="listitem"><b>20+</b><span>Projects reported across agency &amp; freelance work</span></div>
+        <div class="stat" role="listitem"><b>Shopify Plus</b><span>Plus &amp; OS 2.0 theme specialism</span></div>
+        <div class="stat" role="listitem"><b>500+</b><span>LinkedIn connections · 1,500 followers</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="services" class="wrap reveal">
+    <div class="sec-head">
+      <h2>What I can do for your store</h2>
+      <p>Theme work is the core — but a store only sells when the feed, tracking and page speed behind it are right too. Filter by what you need:</p>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filter services">
+      <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All services</button>
+      <button type="button" class="filter-btn" data-filter="storefront" aria-pressed="false">Storefront &amp; themes</button>
+      <button type="button" class="filter-btn" data-filter="growth" aria-pressed="false">Growth, feeds &amp; tracking</button>
+    </div>
+
+    <div class="svc-list" id="svcList">
+      <article class="svc" data-cat="storefront">
+        <span class="svc-num">01</span>
+        <div><h3>Custom theme development</h3>
+        <p>Bespoke Shopify and Shopify Plus themes built in Liquid — OS 2.0 architecture, custom sections your team can edit, and metafields so content stays flexible without a developer for every change.</p></div>
+        <div class="svc-tags"><span class="tag">Liquid</span><span class="tag">OS 2.0</span><span class="tag">Shopify Plus</span><span class="tag">Metafields</span></div>
+      </article>
+
+      <article class="svc" data-cat="storefront">
+        <span class="svc-num">02</span>
+        <div><h3>Theme customisation &amp; fixes</h3>
+        <p>Product-page, variant, navigation and mobile layout issues fixed properly in the theme — responsive by default, and tested across product, collection, cart and checkout before anything goes live.</p></div>
+        <div class="svc-tags"><span class="tag">HTML / CSS / JS</span><span class="tag">Tailwind CSS</span><span class="tag">Alpine.js</span><span class="tag">Responsive</span></div>
+      </article>
+
+      <article class="svc" data-cat="storefront">
+        <span class="svc-num">03</span>
+        <div><h3>Speed optimisation</h3>
+        <p>Slow themes cost sales. I clean up heavy scripts and unused code, fix image and loading behaviour, and improve Core Web Vitals so pages feel instant on mobile.</p></div>
+        <div class="svc-tags"><span class="tag">Core Web Vitals</span><span class="tag">Performance</span><span class="tag">Mobile-first</span></div>
+      </article>
+
+      <article class="svc" data-cat="growth">
+        <span class="svc-num">04</span>
+        <div><h3>SEO &amp; conversion-focused development</h3>
+        <p>SEO-focused development and CRO built into the theme itself — clean structure, titles and meta handling, and product pages designed to turn traffic into orders.</p></div>
+        <div class="svc-tags"><span class="tag">E-commerce SEO</span><span class="tag">CRO</span><span class="tag">Search Console</span></div>
+      </article>
+
+      <article class="svc" data-cat="growth">
+        <span class="svc-num">05</span>
+        <div><h3>Google Merchant Center &amp; Meta setup</h3>
+        <p>The sales-channel setup most developers leave half-done: product feeds and approvals in Google Merchant Center, Meta / Facebook Pixel and catalogue tracking, and GA4 measurement that actually matches your store.</p></div>
+        <div class="svc-tags"><span class="tag">Merchant Center</span><span class="tag">Facebook Pixel</span><span class="tag">GA4</span><span class="tag">Google Ads</span></div>
+      </article>
+
+      <article class="svc" data-cat="storefront growth">
+        <span class="svc-num">06</span>
+        <div><h3>Migrations &amp; app integration</h3>
+        <p>Store migrations — including from WooCommerce / WordPress — and custom app integration done carefully, with Shopify Flow automations where they save your team manual work.</p></div>
+        <div class="svc-tags"><span class="tag">Migrations</span><span class="tag">App integration</span><span class="tag">Shopify Flow</span><span class="tag">Git</span></div>
+      </article>
+    </div>
+    <p class="filter-note" id="filterNote" aria-live="polite"></p>
+  </section>
+
+  <!-- TOOLBOX -->
+  <section id="toolbox" class="wrap reveal" aria-labelledby="toolbox-h">
+    <div class="sec-head">
+      <h2 id="toolbox-h">Toolbox</h2>
+      <p>The stack behind the services above — drawn from the skills and specialisms on my LinkedIn profile.</p>
+    </div>
+    <div class="tool-grid">
+      <div class="tool">
+        <h3>Storefront</h3>
+        <ul>
+          <li>Liquid</li><li>Shopify Plus</li><li>OS 2.0 Themes</li><li>Sections &amp; Metafields</li>
+          <li>HTML / CSS / JavaScript</li><li>Tailwind CSS</li><li>Alpine.js</li><li>Git</li>
+        </ul>
+      </div>
+      <div class="tool">
+        <h3>Growth &amp; Feeds</h3>
+        <ul>
+          <li>Google Merchant Center</li><li>Facebook Pixel</li><li>Google Analytics</li>
+          <li>Google Search Console</li><li>Google Ads</li><li>E-commerce SEO</li><li>CRO</li>
+        </ul>
+      </div>
+      <div class="tool">
+        <h3>Platform &amp; Ops</h3>
+        <ul>
+          <li>Shopify Flow</li><li>App Integration</li><li>Store Migrations</li>
+          <li>Speed Optimisation</li><li>WooCommerce</li><li>WordPress</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" class="wrap reveal">
+    <div class="sec-head">
+      <h2>Experience</h2>
+      <p>Senior Shopify roles across agencies and freelance work, as listed on my LinkedIn profile.</p>
+    </div>
+    <div class="timeline">
+      <article class="job">
+        <div class="job-when">May 2025 — <span class="now">Present</span></div>
+        <div>
+          <h3>Senior Shopify Theme Developer</h3>
+          <div class="co">Bit Programmers Ltd · Remote</div>
+          <p>Current role. Custom Shopify theme development and customisation for client stores.</p>
+        </div>
+      </article>
+      <article class="job">
+        <div class="job-when">May 2025 — <span class="now">Present</span></div>
+        <div>
+          <h3>Freelance Web Developer</h3>
+          <div class="co">Independent · Remote</div>
+          <p>Freelance Shopify projects alongside agency work — theme builds, fixes, speed, SEO and feed setup for store owners.</p>
+        </div>
+      </article>
+      <article class="job">
+        <div class="job-when">May 2024 — May 2025</div>
+        <div>
+          <h3>Senior Shopify Theme Developer</h3>
+          <div class="co">Uptek</div>
+          <p>Senior theme development role focused on custom Shopify storefronts.</p>
+        </div>
+      </article>
+      <article class="job">
+        <div class="job-when">Nov 2022 — Apr 2024</div>
+        <div>
+          <h3>Senior Shopify Developer</h3>
+          <div class="co">Bevy Commerce</div>
+          <p>Shopify development within a commerce-focused team.</p>
+        </div>
+      </article>
+      <article class="job">
+        <div class="job-when">Nov 2020 — May 2024</div>
+        <div>
+          <h3>Senior Shopify Developer</h3>
+          <div class="co">Fokus Agency</div>
+          <p>Long-running agency role delivering Shopify builds and customisation for clients.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work" class="wrap reveal">
+    <div class="sec-head">
+      <h2>Selected work</h2>
+      <p>Stores I’ve worked on — Shopify theme development and customisation work across different industries and store types. Visit a store to see it live.</p>
+    </div>
+
+    <div class="work-grid">
+      <article class="store-card">
+        <div class="store-top">
+          <span class="store-initial" aria-hidden="true">S</span>
+          <span class="store-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span>
+        </div>
+        <h3><a href="https://www.steelandpipes.com/" target="_blank" rel="noopener">Steel and Pipes</a></h3>
+        <p class="store-domain">steelandpipes.com</p>
+        <p class="store-desc">Shopify store I’ve contributed theme work to.</p>
+        <a class="store-link" href="https://www.steelandpipes.com/" target="_blank" rel="noopener">Visit store <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="store-card">
+        <div class="store-top">
+          <span class="store-initial" aria-hidden="true">Y</span>
+          <span class="store-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span>
+        </div>
+        <h3><a href="https://www.yeahbabygoods.com/" target="_blank" rel="noopener">Yeah Baby Goods</a></h3>
+        <p class="store-domain">yeahbabygoods.com</p>
+        <p class="store-desc">Shopify store I’ve contributed theme work to.</p>
+        <a class="store-link" href="https://www.yeahbabygoods.com/" target="_blank" rel="noopener">Visit store <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="store-card">
+        <div class="store-top">
+          <span class="store-initial" aria-hidden="true">C</span>
+          <span class="store-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span>
+        </div>
+        <h3><a href="https://www.cocokind.com/" target="_blank" rel="noopener">Cocokind</a></h3>
+        <p class="store-domain">cocokind.com</p>
+        <p class="store-desc">Shopify store I’ve contributed theme work to.</p>
+        <a class="store-link" href="https://www.cocokind.com/" target="_blank" rel="noopener">Visit store <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="store-card">
+        <div class="store-top">
+          <span class="store-initial" aria-hidden="true">T</span>
+          <span class="store-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span>
+        </div>
+        <h3><a href="https://www.trialguides.com/" target="_blank" rel="noopener">Trial Guides</a></h3>
+        <p class="store-domain">trialguides.com</p>
+        <p class="store-desc">Shopify store I’ve contributed theme work to.</p>
+        <a class="store-link" href="https://www.trialguides.com/" target="_blank" rel="noopener">Visit store <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="store-card">
+        <div class="store-top">
+          <span class="store-initial" aria-hidden="true">S</span>
+          <span class="store-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span>
+        </div>
+        <h3><a href="https://www.skinceuticals.com/" target="_blank" rel="noopener">SkinCeuticals</a></h3>
+        <p class="store-domain">skinceuticals.com</p>
+        <p class="store-desc">Shopify store I’ve contributed theme work to.</p>
+        <a class="store-link" href="https://www.skinceuticals.com/" target="_blank" rel="noopener">Visit store <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="store-card">
+        <div class="store-top">
+          <span class="store-initial" aria-hidden="true">N</span>
+          <span class="store-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span>
+        </div>
+        <h3><a href="https://namuk.com/" target="_blank" rel="noopener">Namuk</a></h3>
+        <p class="store-domain">namuk.com</p>
+        <p class="store-desc">Shopify store I’ve contributed theme work to.</p>
+        <a class="store-link" href="https://namuk.com/" target="_blank" rel="noopener">Visit store <span aria-hidden="true">→</span></a>
+      </article>
+    </div>
+
+    <div class="work-note">
+      <p><b>Want detail on a specific store?</b> Tell me about your project and I’ll walk you through the most relevant work behind it.</p>
+      <a class="btn btn-primary" href="https://www.linkedin.com/in/afaq171/" target="_blank" rel="noopener">Discuss your project</a>
+    </div>
+  </section>
+
+  <!-- GITHUB -->
+  <section id="github" class="wrap reveal">
+    <div class="github-head">
+      <div class="sec-head">
+        <h2>Theme code on GitHub</h2>
+        <p>Shopify theme repositories from my GitHub — the actual Liquid code behind the storefront work. Browse a repo to see how the theme is structured.</p>
+      </div>
+      <a class="gh-profile" href="https://github.com/afaqmehmood" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.28 1.06.9.83 1.37 1.64 3.16 1.05 6.36 4.72 6.36C23.5 5.65 18.35.5 12 .5z"/></svg>
+        github.com/afaqmehmood
+      </a>
+    </div>
+
+    <div class="repo-grid">
+      <article class="repo-card">
+        <div class="repo-top">
+          <span class="repo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.28 1.06.9.83 1.37 1.64 3.16 1.05 6.36 4.72 6.36C23.5 5.65 18.35.5 12 .5z"/></svg></span>
+          <span class="repo-lang"><i aria-hidden="true"></i> Liquid</span>
+        </div>
+        <h3><a href="https://github.com/afaqmehmood/skinceuticals" target="_blank" rel="noopener">SkinCeuticals theme</a></h3>
+        <p class="repo-path">afaqmehmood / skinceuticals</p>
+        <p class="repo-desc">Shopify theme repository for SkinCeuticals — Liquid theme code for the skincare storefront, also listed in Selected Work above.</p>
+        <div class="repo-tags"><span class="tag">Liquid</span><span class="tag">Shopify theme</span><span class="tag">Skincare</span></div>
+        <a class="repo-link" href="https://github.com/afaqmehmood/skinceuticals" target="_blank" rel="noopener">View repository <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="repo-card">
+        <div class="repo-top">
+          <span class="repo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.28 1.06.9.83 1.37 1.64 3.16 1.05 6.36 4.72 6.36C23.5 5.65 18.35.5 12 .5z"/></svg></span>
+          <span class="repo-lang"><i aria-hidden="true"></i> Liquid</span>
+        </div>
+        <h3><a href="https://github.com/afaqmehmood/OptiSlim" target="_blank" rel="noopener">OptiSlim</a></h3>
+        <p class="repo-path">afaqmehmood / OptiSlim</p>
+        <p class="repo-desc">Shopify theme repository on GitHub — Liquid theme code, sections and templates from the OptiSlim storefront project.</p>
+        <div class="repo-tags"><span class="tag">Liquid</span><span class="tag">Shopify theme</span></div>
+        <a class="repo-link" href="https://github.com/afaqmehmood/OptiSlim" target="_blank" rel="noopener">View repository <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="repo-card">
+        <div class="repo-top">
+          <span class="repo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.28 1.06.9.83 1.37 1.64 3.16 1.05 6.36 4.72 6.36C23.5 5.65 18.35.5 12 .5z"/></svg></span>
+          <span class="repo-lang"><i aria-hidden="true"></i> Liquid</span>
+        </div>
+        <h3><a href="https://github.com/afaqmehmood/Leysara" target="_blank" rel="noopener">Leysara</a></h3>
+        <p class="repo-path">afaqmehmood / Leysara</p>
+        <p class="repo-desc">Shopify theme repository on GitHub — Liquid theme code, sections and templates from the Leysara storefront project.</p>
+        <div class="repo-tags"><span class="tag">Liquid</span><span class="tag">Shopify theme</span></div>
+        <a class="repo-link" href="https://github.com/afaqmehmood/Leysara" target="_blank" rel="noopener">View repository <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="repo-card">
+        <div class="repo-top">
+          <span class="repo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.28 1.06.9.83 1.37 1.64 3.16 1.05 6.36 4.72 6.36C23.5 5.65 18.35.5 12 .5z"/></svg></span>
+          <span class="repo-lang"><i aria-hidden="true"></i> Liquid</span>
+        </div>
+        <h3><a href="https://github.com/afaqmehmood/Cleva-UK" target="_blank" rel="noopener">Cleva-UK</a></h3>
+        <p class="repo-path">afaqmehmood / Cleva-UK</p>
+        <p class="repo-desc">Shopify theme repository on GitHub — Liquid theme code, sections and templates from the Cleva-UK storefront project.</p>
+        <div class="repo-tags"><span class="tag">Liquid</span><span class="tag">Shopify theme</span></div>
+        <a class="repo-link" href="https://github.com/afaqmehmood/Cleva-UK" target="_blank" rel="noopener">View repository <span aria-hidden="true">→</span></a>
+      </article>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <div class="wrap">
+    <div class="contact reveal" id="contact">
+      <h2>Have a store to build, fix, or grow?</h2>
+      <p>Send me your store URL and the one problem costing you sales — a theme bug, slow pages, a disapproved feed — and I'll tell you the fix, the time it takes, and the price. No obligation.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://www.linkedin.com/in/afaq171/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45z"/></svg>
+          Message me on LinkedIn
+        </a>
+        <a class="btn btn-ghost" href="#experience">See my experience</a>
+      </div>
+      <p class="copy-feedback">linkedin.com/in/afaq171 · Islamabad, Pakistan · Working remotely worldwide</p>
+    </div>
+  </div>
+
+  <footer class="wrap">
+    <div class="foot-in">
+      <p>© <span id="year">2026</span> Afaq Mehmood · Senior Shopify Theme Developer · Islamabad, Pakistan</p>
+      <p><a href="https://www.linkedin.com/in/afaq171/" target="_blank" rel="noopener">LinkedIn — linkedin.com/in/afaq171</a> · <a href="https://github.com/afaqmehmood" target="_blank" rel="noopener">GitHub — github.com/afaqmehmood</a></p>
+    </div>
+  </footer>
+</main>
+
+<script>
+(function(){
+  // Service filter
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('.filter-btn'));
+  var rows = Array.prototype.slice.call(document.querySelectorAll('.svc'));
+  var note = document.getElementById('filterNote');
+  var labels = { all:'Showing all 6 services.', storefront:'Showing storefront & theme services.', growth:'Showing growth, feeds & tracking services.' };
+  buttons.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var f = btn.getAttribute('data-filter');
+      buttons.forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      var shown = 0;
+      rows.forEach(function(r){
+        var cats = (r.getAttribute('data-cat') || '').split(' ');
+        var show = (f === 'all') || cats.indexOf(f) !== -1;
+        r.hidden = !show;
+        if (show) shown++;
+      });
+      if (note) note.textContent = labels[f] ? labels[f].replace('6', String(shown)) : '';
+    });
+  });
+
+  // Footer year
+  var y = document.getElementById('year');
+  if (y) y.textContent = String(new Date().getFullYear());
+})();
+</script>
+</body>
+</html>
